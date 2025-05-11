@@ -1,4 +1,4 @@
-Ore dictionary provides an easiest way to combine several identifiers into one common identifier of dictionary for using in configs.
+Ore dictionary provides an easiest way to combine several identifiers into one common identifier with `#` character at the beginning of dictionary for using in configs.
 
 For example, you can create and use value `#earth` like `block:#earth` instead of writing `block:dirt,stone,grass_block,diorite,granite,andesite,gravel,sand`. etc.
 
@@ -7,10 +7,15 @@ Ore dictionaries are writing in the `configs/preventbuild/ore_dictionaries.json`
 Dictionaries have the simplest structure of the form "dictionary name: list of values". Here the example:
 ```json
 {
-	"name": [
-		"id1",
-		"id2",
-		"id3"
+	"earth": [
+		"block.minecraft.sand",
+		"block.minecraft.gravel",
+		"block.minecraft.andesite",
+		"block.minecraft.granite",
+		"block.minecraft.diorite",
+		"block.minecraft.grass_block",
+		"block.minecraft.stone",
+		"block.minecraft.dirt"
 	],
 	"test": [
 		"block.minecraft.stone",

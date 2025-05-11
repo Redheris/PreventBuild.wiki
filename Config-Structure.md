@@ -26,7 +26,7 @@ Different categories defines different types of preventing behavior:
 
 Each of them represents an "or" operator, so it should contain conditions or logical operators.
 
-You can see complete list of conditions with descriptions on [this page](https://github.com/Redheris/PreventBuild/wiki/Conditions-List)
+You can see complete list of conditions with descriptions on [this page](https://github.com/Redheris/PreventBuild/wiki/Conditions-List).
 
 ## Tabulation and commentaries
 

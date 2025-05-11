@@ -6,7 +6,9 @@ The PreventBuild configuration includes two files and a folder with custom confi
 - condition_configs.json - defines which configurations are active by its individual name
 - ore_dictionaries.json - defines custom ore dictionary lists for using in configs
 
-The `.cfg configuration files` are in a format designed specifically for this mod. You can familiarize yourself with their structure on [this page](https://github.com/Redheris/PreventBuild/wiki/Config-Structure).
+The `.cfg configuration files` are in a format designed specifically for this mod.
+
+Here you can find out [how to create a new config](https://github.com/Redheris/PreventBuild/wiki/Config-Structure).
 
 You don't have to use `condition_configs.json` file directly because it's auto-generated and updates after launching a client or calling update or switch commands.
 

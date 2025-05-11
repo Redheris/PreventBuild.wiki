@@ -1,0 +1,80 @@
+Since the mod uses some sort of Registry to create and process conditions, it is should be possible to add new conditions from outside the mod itself.
+
+## ICondition
+Every condition class inherits from an interface ICondition:
+
+```java
+public interface ICondition {
+    ConditionCategory getCategory();
+
+    // Checking of breaking action
+    default ActionResult check(PlayerEntity player, Hand hand, int x, int y, int z) {
+        return ActionResult.PASS;
+    }
+
+    // Checking of placing action
+    default ActionResult check(PlayerEntity player, Hand hand, int x, int y, int z, BlockHitResult hitResult) {
+        return check(player, hand, x, y, z);
+    }
+
+    // Checking of left- or right-click on entity action
+    default ActionResult check(ConditionCategory category, PlayerEntity player, World world, Hand hand, Entity entity, EntityHitResult hitResult) {
+        return check(player, hand, entity.getBlockX(), entity.getBlockY(), entity.getBlockZ());
+    }
+
+    // Debug string to print the condition.
+    // It can be more useful and convenient to use the debug mode
+    default String getString(int tabs) {
+        return "|\t".repeat(tabs) + this.getClass().getSimpleName();
+    }
+
+    default String getString() {
+        return getString(0);
+    }
+}
+```
+
+All you have to do is create a new condition class that inherits from ICondition and overwrite the method you need and set the category.
+
+For example:
+
+```java
+public class HeldItemCondition implements ICondition {
+    private final String[] items;
+
+    public HeldItemCondition(String[] items) {
+        this.items = items;
+    }
+
+    @Override
+    public ConditionCategory getCategory() {
+        return ConditionCategory.OTHER;
+    }
+
+    @Override
+    public ActionResult check(PlayerEntity player, Hand hand, int x, int y, int z) {
+        String itemName = player.getStackInHand(hand).getItem().getTranslationKey();
+        if (Arrays.stream(this.items).anyMatch(i -> i.equalsIgnoreCase(itemName)))
+            return ActionResult.FAIL;
+        return ActionResult.PASS;
+    }
+}
+```
+
+## Registering
+
+Each of implemented conditions are registered in the Conditions.java class by calling a method `register(String key, ConditionFactory factory)` from ConditionRegistry.java.
+
+Each of register() calls is registering a new key word for parsing from the .cfg config files.
+
+* `key`: Key word (e.g. `"x>"`, `"block:"`)
+* `factory`: Functional interface returning a new ICondition object from ConditionCategory and String.
+
+Examples:
+
+```java
+ConditionRegistry.register("z:", ZEqualsCondition::parse);
+ConditionRegistry.register("x=", (category, value) ->
+        new XEqualsCondition(category, new int[]{Integer.parseInt(value)})
+);
+```

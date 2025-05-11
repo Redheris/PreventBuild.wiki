@@ -1,5 +1,3 @@
-# Here is the complete list of implemented conditions with descriptions
-
 ## Basic logical operators
 
 Logical operators are the only ones that take values from the following lines.

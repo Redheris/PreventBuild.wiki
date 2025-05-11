@@ -16,7 +16,7 @@ Key word: `or:`
 Values:
 * one or more other  conditions or operators in the next lines.
 
-* Description: Confirms prevention if at least one of the specified conditions is met.
+Description: Confirms prevention if at least one of the specified conditions is met.
 
 ### Not
 Key word: `not:`

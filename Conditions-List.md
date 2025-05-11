@@ -311,6 +311,9 @@ Values:
 Description: Prevents depending on whether the player is sneaking or standing.
 
 ### "Click through" frames or wall signs
+
+This is some kind of "functional" condition that calls another action instead of just preventing the original one. For this reason, it may not work correctly or may cause unexpected behavior when put inside of logical operators with other conditions.
+
 1. Key word: `clickThrough`
 
    Values:

@@ -1,4 +1,4 @@
-Ore dictionary provides an easiest way to combine several identifiers into one common identifier with `#` character at the beginning of dictionary for using in configs.
+Ore dictionary provides an easiest way to combine several identifiers into one common identifier (with `#` character at the beginning) of dictionary for using in configs.
 
 For example, you can create and use value `#earth` like `block:#earth` instead of writing `block:dirt,stone,grass_block,diorite,granite,andesite,gravel,sand`. etc.
 
@@ -32,4 +32,4 @@ Dictionaries have the simplest structure of the form "dictionary name: list of v
 ```
 
 ## Important note
-Identifier values inside of dictionaries must be full names. There is no automatically appending of the prefixes like `block.minecraft.`, "entity.minecraft.", etc.
+Identifier values inside of dictionaries must be full names. There is no automatically appending of the prefixes like "`block.minecraft.`", "`entity.minecraft.`", etc.

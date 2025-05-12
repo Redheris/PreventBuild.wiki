@@ -48,7 +48,7 @@ public interface ICondition {
 }
 ```
 
-All you have to do is create a new condition class that inherits from ICondition and overwrite the method you need and set the category.
+All you have to do is create a new condition class that inherits from ICondition and override the method (or methods) you need and set the category.
 
 For example:
 

@@ -95,7 +95,7 @@ Description: Prevents if the block the player is looking at is equal to one of t
 
 ### Replace block
 1. Key word: `replaceBlock`
-    
+
    Values: none
 
    Description: Prevents the replacement of any blocks other than air.
@@ -103,10 +103,10 @@ Description: Prevents if the block the player is looking at is equal to one of t
 2. Key word: `replaceBlock:`
 
    Values:
-   * block's simple name (e.g. `stone`)
-   * block's full translation key (e.g. `block.minecraft.stone`)
-   * mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
-   * one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
+	* block's simple name (e.g. `stone`)
+	* block's full translation key (e.g. `block.minecraft.stone`)
+	* mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
+	* one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
 
 Description: Prevents the replacement of any **specified** blocks other than air.
 
@@ -131,33 +131,33 @@ Description: Prevents is the held item is equal to one of the specified ones.
 1. Key word: `x:`
 
    Values:
-   * int (e.g. `13`, `-1002`)
-   * inclusive interval (e.g. `-20~50`)
-   * one or more of the above (e.g. `14,-30~-5,72`)
+	* int (e.g. `13`, `-1002`)
+	* inclusive interval (e.g. `-20~50`)
+	* one or more of the above (e.g. `14,-30~-5,72`)
 
    Description: Prevents if the X coordinate of the action matches the specified values.
-2. Key word: `x>`
+2. Key word: `x>:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the X coordinate of the action is **greater than** the specified value.
-3. Key word: `x<`
+3. Key word: `x<:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the X coordinate of the action is **less than** the specified value.
-4. Key word: `x>=`
+4. Key word: `x>=:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the X coordinate of the action is **greater than or equal to** the specified value.
-5. Key word: `x<=`
+5. Key word: `x<=:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the X coordinate of the action is **less than or equal to** the specified value.
 
@@ -165,33 +165,33 @@ Description: Prevents is the held item is equal to one of the specified ones.
 1. Key word: `y:`
 
    Values:
-   * int (e.g. `13`, `-1002`)
-   * inclusive interval (e.g. `-20~50`)
-   * one or more of the above (e.g. `14,-30~-5,72`)
+	* int (e.g. `13`, `-1002`)
+	* inclusive interval (e.g. `-20~50`)
+	* one or more of the above (e.g. `14,-30~-5,72`)
 
    Description: Prevents if the Y coordinate of the action matches the specified values.
-2. Key word: `y>`
+2. Key word: `y>:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the Y coordinate of the action is **greater than** the specified value.
-3. Key word: `y<`
+3. Key word: `y<:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the Y coordinate of the action is **less than** the specified value.
-4. Key word: `y>=`
+4. Key word: `y>=:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the Y coordinate of the action is **greater than or equal to** the specified value.
-5. Key word: `y<=`
+5. Key word: `y<=:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the Y coordinate of the action is **less than or equal to** the specified value.
 
@@ -199,33 +199,33 @@ Description: Prevents is the held item is equal to one of the specified ones.
 1. Key word: `z:`
 
    Values:
-   * int (e.g. `13`, `-1002`)
-   * inclusive interval (e.g. `-20~50`)
-   * one or more of the above (e.g. `14,-30~-5,72`)
+	* int (e.g. `13`, `-1002`)
+	* inclusive interval (e.g. `-20~50`)
+	* one or more of the above (e.g. `14,-30~-5,72`)
 
    Description: Prevents if the Z coordinate of the action matches the specified values.
-2. Key word: `z>`
+2. Key word: `z>:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the Z coordinate of the action is **greater than** the specified value.
-3. Key word: `z<`
+3. Key word: `z<:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the Z coordinate of the action is **less than** the specified value.
-4. Key word: `z>=`
+4. Key word: `z>=:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the Z coordinate of the action is **greater than or equal to** the specified value.
-5. Key word: `z<=`
+5. Key word: `z<=:`
 
    Values:
-   * int (e.g. `32`)
+	* int (e.g. `32`)
 
    Description: Prevents if the Z coordinate of the action is **less than or equal to** the specified value.
 
@@ -248,18 +248,18 @@ Description: Prevents if the entity is equal to one of the specified ones.
 
 ### Stripping logs and wood
 1. Key word: `stripWood`
-   
+
    Values:
-   * none
+	* none
 
    Description: Prevents stripping **any** of logs/wood/stems/hyphae.
 
 2. Key word: `stripWood:`
 
    Values:
-   * block's simple name (e.g. `oak_wood`)
-   * block's full translation key (e.g. `block.minecraft.oak_wood`)
-   * one or more of the above (e.g. `block.minecraft.oak_wood,crimson_stem`)
+	* block's simple name (e.g. `oak_wood`)
+	* block's full translation key (e.g. `block.minecraft.oak_wood`)
+	* one or more of the above (e.g. `block.minecraft.oak_wood,crimson_stem`)
 
    Description: Prevents stripping of logs/wood/stems/hyphae **except those specified**.
 
@@ -276,9 +276,9 @@ Key word: `dimension:`
 
 Values:
 * dimension's simple name:
-  * `the_nether`
-  * `the_end`
-  * `overworld`
+	* `the_nether`
+	* `the_end`
+	* `overworld`
 * dimension entry's full string id (e.g. `minecraft:the_end`)
 
 Description: Prevents if the player in the specified dimension.
@@ -317,23 +317,23 @@ This is some kind of "functional" condition that calls another action instead of
 1. Key word: `clickThrough`
 
    Values:
-   * none
+	* none
 
    Description:
-   * (interactEntity category) Replaces interaction with **item_frame entity** with interaction with the specified
-   block it's placed on. **Only if the player isn't sneaking.**
-   * (other category) Replaces interaction with **WallSign block** with interaction with the specified
-   block it's placed on. **Only if the player isn't sneaking.**
+	* (interactEntity category) Replaces interaction with **item_frame entity** with interaction with the specified
+	  block it's placed on. **Only if the player isn't sneaking.**
+	* (other category) Replaces interaction with **WallSign block** with interaction with the specified
+	  block it's placed on. **Only if the player isn't sneaking.**
 
 2. Key word: `clickThroughWhen:`
 
    Values:
-   * `sneaking`
-   * `standing`
-   * `always` (or any another)
+	* `sneaking`
+	* `standing`
+	* `always` (or any another)
 
    Description:
-   * (interactEntity category) Replaces interaction with **item_frame entity** with interaction with the specified
-     block it's placed on. **Depends on the player's sneaking status.**
-   * (other category) Replaces interaction with **WallSign block** with interaction with the specified
-     block it's placed on. **Depends on the player's sneaking status.**
+	* (interactEntity category) Replaces interaction with **item_frame entity** with interaction with the specified
+	  block it's placed on. **Depends on the player's sneaking status.**
+	* (other category) Replaces interaction with **WallSign block** with interaction with the specified
+	  block it's placed on. **Depends on the player's sneaking status.**

@@ -254,7 +254,7 @@ Description: Prevents if the entity is equal to one of the specified ones.
 
    Description: Prevents stripping **any** of logs/wood/stems/hyphae.
 
-2. Key word: `stripWood:`
+2. Key word: `stripWoodExcept:`
 
    Values:
 	* block's simple name (e.g. `oak_wood`)

@@ -130,7 +130,7 @@ Values:
 * mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g `#test`)
 * one or more of the above (e.g. `diamond,item.minecraft.diamond,#test`)
 
-Description: Prevents is the held item is equal to one of the specified ones.
+Description: Prevents if the held item is equal to one of the specified ones.
 
 ### Item's enchantment
 Key word: `enchant:`
@@ -140,7 +140,7 @@ Values:
 * enchantment's name with its namespace (e.g. `minecraft:efficiency`)
 * enchantment (in both variant above) with a specified level (e.g. `minecraft:efficiency^5`)
 
-Description: Prevents is the held item has the specified enchantment. If the enchantment's level isn't specified,
+Description: Prevents if the held item has the specified enchantment. If the enchantment's level isn't specified,
 then only the presence of the enchantment will be checked.
 
 ### Item's custom name
@@ -149,7 +149,7 @@ Key word: `customName:`
 Values:
 * String value of the item's **custom** name (e.g. `Excalibur`)
 
-Description: Prevents is the held item has the specified custom name. Will be passed if the item has no custom name.
+Description: Prevents if the held item has the specified custom name. Will be passed if the item has no custom name.
 
 
 ## Coordinates

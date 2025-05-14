@@ -9,6 +9,7 @@ name:<Required unique name, may contain spaces but must not contain "_">
 break:
 place:
 other:
+useItem:
 interactEntity:
 attackEntity:
 ```
@@ -18,11 +19,24 @@ Any of the lines above except the "name" line can be ignored and skipped.
 ## Categories
 
 Different categories defines different types of preventing behavior:
-* break: when right-clicking a block.
-* place: when left-clicking a block.
-* other: when right- or left-clicking a block.
-* interactEntity: when right-clicking an entity.
-* attackEntity: when left-clicking an entity.
+* break:
+  * When right-clicking a block;
+  * The coordinates are taken from the breaking block;
+* place:
+  * When left-clicking a block;
+  * The coordinates are taken from the placement;
+* other:
+  * When right- or left-clicking a block;
+  * The coordinates are taken from the player;
+* useItem:
+  * When using an item (doesn't matter if there is a block the player is looking at);
+  * The coordinates are taken from the player;
+* interactEntity:
+  * When right-clicking an entity;
+  * The coordinates are taken from the entity;
+* attackEntity:
+  * When left-clicking an entity;
+  * The coordinates are taken from the entity.
 
 Each of them represents an "or" operator, so it should contain conditions or logical operators.
 
@@ -33,7 +47,7 @@ You can see complete list of conditions with descriptions on [this page](https:/
 Conditions are being checked using logical operators: "and", "or" and "not". Right below lines such as "and:" and "or:" the mod
 reads lines with the next tabulation level (number of \t characters at the beginning).
 
-The config structure also supports comments - lines starting with "%" or "#", excluding tab and space characters.
+The config structure also supports comments - blank lines or lines starting with "%" or "#", excluding tab and space characters.
 
 ## Example:
 
@@ -52,5 +66,6 @@ place:
 		not:
 			block:block.minecraft.obsidian
 other:
+	% Prevents stripping any logs and wood
 	stripWood
 ```

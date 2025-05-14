@@ -309,31 +309,3 @@ Values:
 * `false`
 
 Description: Prevents depending on whether the player is sneaking or standing.
-
-### "Click through" frames or wall signs
-
-This is some kind of "functional" condition that calls another action instead of just preventing the original one. For this reason, it may not work correctly or may cause unexpected behavior when put inside of logical operators with other conditions.
-
-1. Key word: `clickThrough`
-
-   Values:
-	* none
-
-   Description:
-	* (interactEntity category) Replaces interaction with **item_frame entity** with interaction with the specified
-	  block it's placed on. **Only if the player isn't sneaking.**
-	* (other category) Replaces interaction with **WallSign block** with interaction with the specified
-	  block it's placed on. **Only if the player isn't sneaking.**
-
-2. Key word: `clickThroughWhen:`
-
-   Values:
-	* `sneaking`
-	* `standing`
-	* `always` (or any another)
-
-   Description:
-	* (interactEntity category) Replaces interaction with **item_frame entity** with interaction with the specified
-	  block it's placed on. **Depends on the player's sneaking status.**
-	* (other category) Replaces interaction with **WallSign block** with interaction with the specified
-	  block it's placed on. **Depends on the player's sneaking status.**

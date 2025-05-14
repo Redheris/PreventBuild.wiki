@@ -110,6 +110,14 @@ Description: Prevents if the block the player is looking at is equal to one of t
 
 Description: Prevents the replacement of any **specified** blocks other than air.
 
+### Block state
+Key word: `state:`
+
+Values:
+* case insensitive string value of type `key=value` (e.g. `waterlogged=true`)
+
+Description: Prevents if the block has the specified state with the specified value.
+
 
 ## Items
 
@@ -123,6 +131,25 @@ Values:
 * one or more of the above (e.g. `diamond,item.minecraft.diamond,#test`)
 
 Description: Prevents is the held item is equal to one of the specified ones.
+
+### Item's enchantment
+Key word: `enchant:`
+
+Values:
+* enchantment's simple name (e.g. `efficiency`)
+* enchantment's name with its namespace (e.g. `minecraft:efficiency`)
+* enchantment (in both variant above) with a specified level (e.g. `minecraft:efficiency^5`)
+
+Description: Prevents is the held item has the specified enchantment. If the enchantment's level isn't specified,
+then only the presence of the enchantment will be checked.
+
+### Item's custom name
+Key word: `customName:`
+
+Values:
+* String value of the item's **custom** name (e.g. `Excalibur`)
+
+Description: Prevents is the held item has the specified custom name. Will be passed if the item has no custom name.
 
 
 ## Coordinates

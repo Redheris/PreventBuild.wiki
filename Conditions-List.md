@@ -24,7 +24,7 @@ Key word: `not:`
 Values:
 * condition or operator in the next line.
 
-Description: Confirms prevention if at least one of the specified conditions is met.
+Description: Confirms prevention if the specified condition wasn't met.
 
 ### NullCondition
 Key word: -

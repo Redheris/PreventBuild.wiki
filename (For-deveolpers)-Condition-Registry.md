@@ -84,7 +84,7 @@ public class HeldItemCondition implements ICondition {
 
 ## Registering
 
-Each of the implemented conditions are registered in the Conditions.java class by calling a method `register(String key, ConditionFactory factory)` from ConditionRegistry.java.
+Each of the implemented conditions is registered in the Conditions.java class by calling a method `register(String key, ConditionFactory factory)` from ConditionRegistry.java.
 
 Each of register() calls is registering a new key word for parsing from the .cfg config files.
 

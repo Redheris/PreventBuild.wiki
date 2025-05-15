@@ -16,5 +16,5 @@ You don't have to use `condition_configs.json` file directly because it's auto-g
 
 ## In-game Commands
 - /pb config list - display a list of configs with their status
-- /pb config switch <name> - enable/disable config by name
+- /pb config switch \<name\> - enable/disable config by name
 - /pb config update - reload all configs

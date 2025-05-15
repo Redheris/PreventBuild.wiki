@@ -29,7 +29,7 @@ Different categories defines different types of preventing behavior:
   * When right- or left-clicking a block;
   * The coordinates are taken from the player;
 * useItem:
-  * When using an item (doesn't matter if there is a block the player is looking at);
+  * When right-cliccking a block or using an item (doesn't matter if there is a block the player is looking at);
   * The coordinates are taken from the player;
 * interactEntity:
   * When right-clicking an entity;

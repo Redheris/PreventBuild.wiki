@@ -1,4 +1,4 @@
-Since the mod uses some sort of Registry to create and process conditions, it is should be possible to add new conditions from outside the mod itself.
+Since the mod uses some sort of Registry to create and process conditions, it should be possible to add new conditions from outside the mod itself.
 
 ## ICondition
 Every condition class inherits from an interface ICondition:

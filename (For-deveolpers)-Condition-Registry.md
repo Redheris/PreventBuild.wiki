@@ -95,7 +95,7 @@ Examples:
 
 ```java
 ConditionRegistry.register("z:", ZEqualsCondition::parse);
-ConditionRegistry.register("x=", (category, value) ->
+ConditionRegistry.register("x=:", (category, value) ->
         new XEqualsCondition(category, new int[]{Integer.parseInt(value)})
 );
 ```

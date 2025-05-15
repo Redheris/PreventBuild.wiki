@@ -65,6 +65,11 @@ place:
 	% Except placing obsidian blocks
 		not:
 			block:block.minecraft.obsidian
+useItem:
+	% Prevent actions of using bone meal on nylium
+	and:
+		item:bone_meal
+		lookingAt:crimson_nylium,warped_nylium
 other:
 	% Prevents stripping any logs and wood
 	stripWood

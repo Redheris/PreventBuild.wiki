@@ -151,6 +151,80 @@ Values:
 
 Description: Prevents if the held item has the specified custom name. Will be passed if the item has no custom name.
 
+### Item's remaining durability
+1. Key word: `durability:`
+
+   Values:
+   * int value of the remaining durability (e.g. `0`, `100`)
+
+   Description: Prevents if the held item has a remaining durability
+   **equal to** the specified value.
+2. Key word: `durability<:`
+
+   Values:
+   * int value of the remaining durability (e.g. `0`, `100`)
+
+   Description: Prevents if the held item has a remaining durability
+   **less than** the specified value.
+3. Key word: `durability>:`
+
+   Values:
+   * int value of the remaining durability (e.g. `0`, `100`)
+
+   Description: Prevents if the held item has a remaining durability
+   **greater than** the specified value.
+4. Key word: `durability<=:`
+
+   Values:
+   * int value of the remaining durability (e.g. `0`, `100`)
+
+   Description: Prevents if the held item has a remaining durability
+   **less than or equal to** the specified value.
+5. Key word: `durability>=:`
+
+   Values:
+   * int value of the remaining durability (e.g. `0`, `100`)
+
+   Description: Prevents if the held item has a remaining durability
+   **greater than or equal to** the specified value.
+
+### Item's damage (lost durability)
+1. Key word: `damage:`
+
+   Values:
+   * int value of the damage (e.g. `0`, `100`)
+
+   Description: Prevents if the held item has a damage (lost durability)
+   **equal to** the specified value.
+2. Key word: `damage<:`
+
+   Values:
+   * int value of the damage (e.g. `0`, `100`)
+
+   Description: Prevents if the held item has a damage (lost durability)
+   **less than** the specified value.
+3. Key word: `damage>:`
+
+   Values:
+   * int value of the damage (e.g. `0`, `100`)
+
+   Description: Prevents if the held item has a damage (lost durability)
+   **greater than** the specified value.
+4. Key word: `damage<=:`
+
+   Values:
+   * int value of the damage (e.g. `0`, `100`)
+
+   Description: Prevents if the held item has a damage (lost durability)
+   **less than or equal to** the specified value.
+5. Key word: `damage>=:`
+
+   Values:
+   * int value of the damage (e.g. `0`, `100`)
+
+   Description: Prevents if the held item has a damage (lost durability)
+   **greater than or equal to** the specified value.
+
 
 ## Coordinates
 

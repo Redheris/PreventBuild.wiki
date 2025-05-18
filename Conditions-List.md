@@ -3,7 +3,7 @@
 Logical operators are the only ones that take values from the following lines.
 
 ### And
-Key word: `and:`
+Keyword: `and:`
 
 Values:
 * one or more other conditions or operators in the next lines.
@@ -11,7 +11,7 @@ Values:
 Description: Confirms prevention if every of the specified conditions is met.
 
 ### Or
-Key word: `or:`
+Keyword: `or:`
 
 Values:
 * one or more other  conditions or operators in the next lines.
@@ -19,7 +19,7 @@ Values:
 Description: Confirms prevention if at least one of the specified conditions is met.
 
 ### Not
-Key word: `not:`
+Keyword: `not:`
 
 Values:
 * condition or operator in the next line.
@@ -27,7 +27,7 @@ Values:
 Description: Confirms prevention if the specified condition wasn't met.
 
 ### NullCondition
-Key word: -
+Keyword: -
 
 Values:
 * none
@@ -39,7 +39,7 @@ Just letting you know that this technical thing exists.
 ## Blocks
 
 ### Block equals
-Key word: `block:`
+Keyword: `block:`
 
 Values:
 * block's simple name (e.g. `stone`)
@@ -50,7 +50,7 @@ Values:
 Description: Prevents if the current block or held block is equal to one of the specified ones.
 
 ### Block above
-Key word: `blockAbove:`
+Keyword: `blockAbove:`
 
 Values:
 * block's simple name (e.g. `stone`)
@@ -61,7 +61,7 @@ Values:
 Description: Prevents if the block above the current one or placement position is equal to one of the specified ones.
 
 ### Block below
-Key word: `blockBelow:`
+Keyword: `blockBelow:`
 
 Values:
 * block's simple name (e.g. `stone`)
@@ -72,7 +72,7 @@ Values:
 Description: Prevents if the block below the current one or placement position is equal to one of the specified ones.
 
 ### Block is adjacent to
-Key word: `blockAdj:`
+Keyword: `blockAdj:`
 
 Values:
 * block's simple name (e.g. `stone`)
@@ -83,7 +83,7 @@ Values:
 Description: Prevents if the current block or placement position is adjacent to one of the specified ones.
 
 ### Looking at
-Key word: `lookingAt:`
+Keyword: `lookingAt:`
 
 Values:
 * block's simple name (e.g. `stone`)
@@ -94,24 +94,24 @@ Values:
 Description: Prevents if the block the player is looking at is equal to one of the specified ones.
 
 ### Replace block
-1. Key word: `replaceBlock`
+1. Keyword: `replaceBlock`
 
    Values: none
 
    Description: Prevents the replacement of any blocks other than air.
 
-2. Key word: `replaceBlock:`
+2. Keyword: `replaceBlock:`
 
    Values:
-	* block's simple name (e.g. `stone`)
-	* block's full translation key (e.g. `block.minecraft.stone`)
-	* mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
-	* one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
+  * block's simple name (e.g. `stone`)
+  * block's full translation key (e.g. `block.minecraft.stone`)
+  * mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
+  * one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
 
 Description: Prevents the replacement of any **specified** blocks other than air.
 
 ### Block state
-Key word: `state:`
+Keyword: `state:`
 
 Values:
 * case insensitive string value of type `key=value` (e.g. `waterlogged=true`)
@@ -122,7 +122,7 @@ Description: Prevents if the block has the specified state with the specified va
 ## Items
 
 ### Held item
-Key word: `item:`
+Keyword: `item:`
 
 Values:
 * item's simple name (e.g `diamond`)
@@ -133,7 +133,7 @@ Values:
 Description: Prevents if the held item is equal to one of the specified ones.
 
 ### Item's enchantment
-Key word: `enchant:`
+Keyword: `enchant:`
 
 Values:
 * enchantment's simple name (e.g. `efficiency`)
@@ -144,7 +144,7 @@ Description: Prevents if the held item has the specified enchantment. If the enc
 then only the presence of the enchantment will be checked.
 
 ### Item's custom name
-Key word: `customName:`
+Keyword: `customName:`
 
 Values:
 * String value of the item's **custom** name (e.g. `Excalibur`)
@@ -152,35 +152,35 @@ Values:
 Description: Prevents if the held item has the specified custom name. Will be passed if the item has no custom name.
 
 ### Item's remaining durability
-1. Key word: `durability:`
+1. Keyword: `durability:`
 
    Values:
    * int value of the remaining durability (e.g. `0`, `100`)
 
    Description: Prevents if the held item has a remaining durability
    **equal to** the specified value.
-2. Key word: `durability<:`
+2. Keyword: `durability<:`
 
    Values:
    * int value of the remaining durability (e.g. `0`, `100`)
 
    Description: Prevents if the held item has a remaining durability
    **less than** the specified value.
-3. Key word: `durability>:`
+3. Keyword: `durability>:`
 
    Values:
    * int value of the remaining durability (e.g. `0`, `100`)
 
    Description: Prevents if the held item has a remaining durability
    **greater than** the specified value.
-4. Key word: `durability<=:`
+4. Keyword: `durability<=:`
 
    Values:
    * int value of the remaining durability (e.g. `0`, `100`)
 
    Description: Prevents if the held item has a remaining durability
    **less than or equal to** the specified value.
-5. Key word: `durability>=:`
+5. Keyword: `durability>=:`
 
    Values:
    * int value of the remaining durability (e.g. `0`, `100`)
@@ -189,35 +189,35 @@ Description: Prevents if the held item has the specified custom name. Will be pa
    **greater than or equal to** the specified value.
 
 ### Item's damage (lost durability)
-1. Key word: `damage:`
+1. Keyword: `damage:`
 
    Values:
    * int value of the damage (e.g. `0`, `100`)
 
    Description: Prevents if the held item has a damage (lost durability)
    **equal to** the specified value.
-2. Key word: `damage<:`
+2. Keyword: `damage<:`
 
    Values:
    * int value of the damage (e.g. `0`, `100`)
 
    Description: Prevents if the held item has a damage (lost durability)
    **less than** the specified value.
-3. Key word: `damage>:`
+3. Keyword: `damage>:`
 
    Values:
    * int value of the damage (e.g. `0`, `100`)
 
    Description: Prevents if the held item has a damage (lost durability)
    **greater than** the specified value.
-4. Key word: `damage<=:`
+4. Keyword: `damage<=:`
 
    Values:
    * int value of the damage (e.g. `0`, `100`)
 
    Description: Prevents if the held item has a damage (lost durability)
    **less than or equal to** the specified value.
-5. Key word: `damage>=:`
+5. Keyword: `damage>=:`
 
    Values:
    * int value of the damage (e.g. `0`, `100`)
@@ -229,104 +229,104 @@ Description: Prevents if the held item has the specified custom name. Will be pa
 ## Coordinates
 
 ### X coordinate
-1. Key word: `x:`
+1. Keyword: `x:`
 
    Values:
-	* int (e.g. `13`, `-1002`)
-	* inclusive interval (e.g. `-20~50`)
-	* one or more of the above (e.g. `14,-30~-5,72`)
+   * int (e.g. `13`, `-1002`)
+   * inclusive interval (e.g. `-20~50`)
+   * one or more of the above (e.g. `14,-30~-5,72`)
 
    Description: Prevents if the X coordinate of the action matches the specified values.
-2. Key word: `x>:`
+2. Keyword: `x>:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the X coordinate of the action is **greater than** the specified value.
-3. Key word: `x<:`
+3. Keyword: `x<:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the X coordinate of the action is **less than** the specified value.
-4. Key word: `x>=:`
+4. Keyword: `x>=:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the X coordinate of the action is **greater than or equal to** the specified value.
-5. Key word: `x<=:`
+5. Keyword: `x<=:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the X coordinate of the action is **less than or equal to** the specified value.
 
 ### Y coordinate
-1. Key word: `y:`
+1. Keyword: `y:`
 
    Values:
-	* int (e.g. `13`, `-1002`)
-	* inclusive interval (e.g. `-20~50`)
-	* one or more of the above (e.g. `14,-30~-5,72`)
+   * int (e.g. `13`, `-1002`)
+   * inclusive interval (e.g. `-20~50`)
+   * one or more of the above (e.g. `14,-30~-5,72`)
 
    Description: Prevents if the Y coordinate of the action matches the specified values.
-2. Key word: `y>:`
+2. Keyword: `y>:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the Y coordinate of the action is **greater than** the specified value.
-3. Key word: `y<:`
+3. Keyword: `y<:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the Y coordinate of the action is **less than** the specified value.
-4. Key word: `y>=:`
+4. Keyword: `y>=:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the Y coordinate of the action is **greater than or equal to** the specified value.
-5. Key word: `y<=:`
+5. Keyword: `y<=:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the Y coordinate of the action is **less than or equal to** the specified value.
 
 ### Z coordinate
-1. Key word: `z:`
+1. Keyword: `z:`
 
    Values:
-	* int (e.g. `13`, `-1002`)
-	* inclusive interval (e.g. `-20~50`)
-	* one or more of the above (e.g. `14,-30~-5,72`)
+   * int (e.g. `13`, `-1002`)
+   * inclusive interval (e.g. `-20~50`)
+   * one or more of the above (e.g. `14,-30~-5,72`)
 
    Description: Prevents if the Z coordinate of the action matches the specified values.
-2. Key word: `z>:`
+2. Keyword: `z>:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the Z coordinate of the action is **greater than** the specified value.
-3. Key word: `z<:`
+3. Keyword: `z<:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the Z coordinate of the action is **less than** the specified value.
-4. Key word: `z>=:`
+4. Keyword: `z>=:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the Z coordinate of the action is **greater than or equal to** the specified value.
-5. Key word: `z<=:`
+5. Keyword: `z<=:`
 
    Values:
-	* int (e.g. `32`)
+   * int (e.g. `32`)
 
    Description: Prevents if the Z coordinate of the action is **less than or equal to** the specified value.
 
@@ -334,7 +334,7 @@ Description: Prevents if the held item has the specified custom name. Will be pa
 ## Entities
 
 ### Entity equals
-Key word: `entity:`
+Keyword: `entity:`
 
 Values:
 * entities's simple name (e.g. `horse`)
@@ -345,47 +345,59 @@ Values:
 Description: Prevents if the entity is equal to one of the specified ones.
 
 
-## Advanced (Other)
+## Advanced
 
 ### Stripping logs and wood
-1. Key word: `stripWood`
+
+Categories: "useItem:".
+
+1. Keyword: `stripWood`
 
    Values:
-	* none
+   * none
 
-   Description: Prevents stripping **any** of logs/wood/stems/hyphae.
+   Description: Prevents stripping of **any** logs/wood/stems/hyphae.
 
-2. Key word: `stripWoodExcept:`
+2. Keyword: `stripWoodExcept:`
 
    Values:
-	* block's simple name (e.g. `oak_wood`)
-	* block's full translation key (e.g. `block.minecraft.oak_wood`)
-	* one or more of the above (e.g. `block.minecraft.oak_wood,crimson_stem`)
+   * block's simple name (e.g. `oak_wood`)
+   * block's full translation key (e.g. `block.minecraft.oak_wood`)
+   * one or more of the above (e.g. `block.minecraft.oak_wood,crimson_stem`)
 
    Description: Prevents stripping of logs/wood/stems/hyphae **except those specified**.
 
 ### Carpet on carpet
-Key word: `carpetOnCarpet`
+
+Categories: "place:", "other:".
+
+Keyword: `carpetOnCarpet`
 
 Values:
 * none
 
-Description: Prevents placing carpet-type blocks on top of another carpet-like block.
+Description: Prevents placing carpet-type blocks (dyed and moss carpets) on top of another carpet-type block.
 
 ### Dimension
-Key word: `dimension:`
+
+Categories: any.
+
+Keyword: `dimension:`
 
 Values:
 * dimension's simple name:
-	* `the_nether`
-	* `the_end`
-	* `overworld`
+  * `the_nether`
+  * `the_end`
+  * `overworld`
 * dimension entry's full string id (e.g. `minecraft:the_end`)
 
 Description: Prevents if the player in the specified dimension.
 
 ### Double slab
-Key word: `doubleSlab`
+
+Categories: "place:", "break:", "other:".
+
+Keyword: `doubleSlab`
 
 Values:
 * none
@@ -394,7 +406,10 @@ Description: Prevents building a double slab blocks. Also prevents breaking such
 if placed in the "break" or "other" category.
 
 ### Hand type
-Key word: `hand:`
+
+Categories: any.
+
+Keyword: `hand:`
 
 Values:
 * `main_hand`
@@ -402,8 +417,11 @@ Values:
 
 Description: Prevent if an action is performed with the specified hand.
 
-### 
-Key word: `isSneaking:`
+### Sneaking
+
+Categories: any.
+
+Keyword: `isSneaking:`
 
 Values:
 * `true`

@@ -8,7 +8,7 @@ Every config file has a similar structure:
 name:<Required unique name, may contain spaces but must not contain "_">
 break:
 place:
-other:
+interactBlock:
 useItem:
 interactEntity:
 attackEntity:
@@ -20,14 +20,14 @@ Any of the lines above except the "name" line can be ignored and skipped.
 
 Different categories defines different types of preventing behavior:
 * break:
-  * When right-clicking a block;
+  * When left-clicking a block;
   * The coordinates are taken from the breaking block;
 * place:
-  * When left-clicking a block;
+  * When placing a block;
   * The coordinates are taken from the placement;
-* other:
-  * When right- or left-clicking a block;
-  * The coordinates are taken from the player;
+* interactBlock:
+  * When right-clicking a block;
+  * The coordinates are taken from the block with which the player interacts;
 * useItem:
   * When right-cliccking a block or using an item (doesn't matter if there is a block the player is looking at);
   * The coordinates are taken from the player;
@@ -66,11 +66,15 @@ place:
 		not:
 			block:block.minecraft.obsidian
 useItem:
+	% Prevents stripping any logs and wood
+	stripWood
 	% Prevent actions of using bone meal on nylium
 	and:
 		item:bone_meal
 		lookingAt:crimson_nylium,warped_nylium
-other:
-	% Prevents stripping any logs and wood
-	stripWood
+interactBlock:
+	% Prevents you from RMB a red bed without sneaking
+	and:
+		isSneaking:false
+		block:red_bed
 ```

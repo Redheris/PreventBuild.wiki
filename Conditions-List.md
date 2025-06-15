@@ -369,7 +369,7 @@ Categories: "useItem:".
 
 ### Carpet on carpet
 
-Categories: "place:", "other:".
+Categories: "place:".
 
 Keyword: `carpetOnCarpet`
 
@@ -395,7 +395,7 @@ Description: Prevents if the player in the specified dimension.
 
 ### Double slab
 
-Categories: "place:", "break:", "other:".
+Categories: "place:", "break:".
 
 Keyword: `doubleSlab`
 
@@ -403,7 +403,7 @@ Values:
 * none
 
 Description: Prevents building a double slab blocks. Also prevents breaking such blocks
-if placed in the "break" or "other" category.
+if placed in the "break" category.
 
 ### Hand type
 

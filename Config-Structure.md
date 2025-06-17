@@ -29,7 +29,7 @@ Different categories defines different types of preventing behavior:
   * When right-clicking a block;
   * The coordinates are taken from the block with which the player interacts;
 * useItem:
-  * When right-cliccking a block or using an item (doesn't matter if there is a block the player is looking at);
+  * When right-clicking a block or using an item (doesn't matter if there is a block the player is looking at);
   * The coordinates are taken from the player;
 * interactEntity:
   * When right-clicking an entity;
@@ -45,7 +45,7 @@ You can see complete list of conditions with descriptions on [this page](https:/
 ## Tabulation and commentaries
 
 Conditions are being checked using logical operators: "and", "or" and "not". Right below lines such as "and:" and "or:" the mod
-reads lines with the next tabulation level (number of \t characters at the beginning).
+reads lines with the greater tabulation level (number of white space characters (simple space " ", \t, etc.) at the beginning).
 
 The config structure also supports comments - blank lines or lines starting with "%" or "#", excluding tab and space characters.
 
@@ -54,15 +54,19 @@ The config structure also supports comments - blank lines or lines starting with
 ```
 name: Example config
 break:
+	% This will prevent several cases of breaking invidiually:
+	% 1) any blocks having x coordinate is greater than 1240
+	% 2) breaking block is "stone" or "grass_block"
+	% 3) the player holds the item "iron_axe"
 	x>1240
 	block:stone,grass_block
 	item:iron_axe
 place:
 	and:
-	% This will prevent placing inside the square [-100, *, -100]-[100, *,100] ([x, y, z])
+	% This will prevent placing block inside the square [-100, *, -100]-[100, *,100] ([x, y, z]) inclusive
 		x:-100~100
 		z:-100~100
-	% Except placing obsidian blocks
+	% <u>Except</u> placing obsidian blocks
 		not:
 			block:block.minecraft.obsidian
 useItem:
@@ -73,7 +77,7 @@ useItem:
 		item:bone_meal
 		lookingAt:crimson_nylium,warped_nylium
 interactBlock:
-	% Prevents you from RMB a red bed without sneaking
+	% Prevents you from interact with a red bed without sneaking
 	and:
 		isSneaking:false
 		block:red_bed

@@ -103,12 +103,12 @@ Description: Prevents if the block the player is looking at is equal to one of t
 2. Keyword: `replaceBlock:`
 
    Values:
-  * block's simple name (e.g. `stone`)
-  * block's full translation key (e.g. `block.minecraft.stone`)
-  * mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
-  * one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
+   * block's simple name (e.g. `stone`)
+   * block's full translation key (e.g. `block.minecraft.stone`)
+   * mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
+   * one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
 
-Description: Prevents the replacement of any **specified** blocks other than air.
+   Description: Prevents the replacement of any **specified** blocks other than air.
 
 ### Block state
 Keyword: `state:`
@@ -149,7 +149,7 @@ Keyword: `customName:`
 Values:
 * String value of the item's **custom** name (e.g. `Excalibur`)
 
-Description: Prevents if the held item has the specified custom name. Will be passed if the item has no custom name.
+Description: Prevents if the held item has the specified custom name. Will be skipped if the item has no custom name.
 
 ### Item's remaining durability
 1. Keyword: `durability:`

@@ -1,7 +1,7 @@
 Since the mod uses some sort of Registry to create and process conditions, it should be possible to add new conditions from outside the mod itself.
 
 ## ICondition
-Every condition class inherits from an interface ICondition:
+Every condition class inherits from the interface ICondition:
 
 ```java
 public interface ICondition {
@@ -14,10 +14,16 @@ public interface ICondition {
     }
 
     /**
-     * Checking the action of right-clicking a block
+     * Checking the action of placing a block
      */
-    default ActionResult useBlockCheck(PlayerEntity player, Hand hand, int x, int y, int z, BlockHitResult hitResult) {
+    default ActionResult placeBlockCheck(PlayerEntity player, Hand hand, int x, int y, int z, BlockHitResult hitResult) {
         return attackBlockCheck(player, hand, x, y, z);
+    }
+    /**
+     * Checking the action of tight-clicking a block
+     */
+    default ActionResult interactBlockCheck(PlayerEntity player, Hand hand, int x, int y, int z, BlockHitResult hitResult) {
+        return placeBlockCheck(player, hand, x, y, z, hitResult);
     }
 
     /**
@@ -69,11 +75,11 @@ public class HeldItemCondition implements ICondition {
 
     @Override
     public ConditionCategory getCategory() {
-        return ConditionCategory.OTHER;
+        return ConditionCategory.MISCELLANEOUS;
     }
 
     @Override
-    public ActionResult check(PlayerEntity player, Hand hand, int x, int y, int z) {
+    public ActionResult attackBlockCheck(PlayerEntity player, Hand hand, int x, int y, int z) {
         String itemName = player.getStackInHand(hand).getItem().getTranslationKey();
         if (Arrays.stream(this.items).anyMatch(i -> i.equalsIgnoreCase(itemName)))
             return ActionResult.FAIL;
@@ -86,9 +92,9 @@ public class HeldItemCondition implements ICondition {
 
 Each of the implemented conditions is registered in the Conditions.java class by calling a method `register(String key, ConditionFactory factory)` from ConditionRegistry.java.
 
-Each of register() calls is registering a new key word for parsing from the .cfg config files.
+Each of register() calls is registering a new keyword for parsing from the .cfg config files.
 
-* `key`: Key word (e.g. `"x>"`, `"block:"`)
+* `key`: Keyword (e.g. `"x>"`, `"block:"`)
 * `factory`: Functional interface with the method `(ConditionCategory category, String value)` returning a new ICondition object from ConditionCategory and String.
 
 Examples:

@@ -49,7 +49,7 @@ reads lines with the greater tabulation level (number of white space characters 
 
 The config structure also supports comments - blank lines or lines starting with "%" or "#", excluding tab and space characters.
 
-## Example:
+## Example
 
 ```
 name: Example config
@@ -66,7 +66,7 @@ place:
 	% This will prevent placing block inside the square [-100, *, -100]-[100, *,100] ([x, y, z]) inclusive
 		x:-100~100
 		z:-100~100
-	% <u>Except</u> placing obsidian blocks
+	% Except placing obsidian blocks
 		not:
 			block:block.minecraft.obsidian
 useItem:

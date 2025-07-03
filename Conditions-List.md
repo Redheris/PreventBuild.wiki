@@ -228,6 +228,12 @@ Description: Prevents if the held item has the specified custom name. Will be sk
 
 ## Coordinates
 
+### Player coordinates
+Every of the following coordinate condition can be used for player coordinates by `player_` prefix:
+* `x:` - `player_x:`
+* `y>=:` - `player_y>=:`
+* etc.
+
 ### X coordinate
 1. Keyword: `x:`
 
@@ -366,6 +372,14 @@ Categories: "useItem:".
    * one or more of the above (e.g. `block.minecraft.oak_wood,crimson_stem`)
 
    Description: Prevents stripping of logs/wood/stems/hyphae **except those specified**.
+
+### Dirt path creating
+Keyword: `createDirtPath`
+
+Values:
+* none
+
+Description: Prevents creating a dirt path block from any dirt block.
 
 ### Carpet on carpet
 

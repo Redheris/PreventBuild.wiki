@@ -1,444 +1,529 @@
-## Basic logical operators
+## Logical
+<details id="0">
+<summary>Conditions</summary>
 
-Logical operators are the only ones that take values from the following lines.
+### - `and`
+| Is met when                       | Accepts as value   |
+|-----------------------------------|--------------------|
+| All the nested conditions are met | List of conditions |
 
-### And
-Keyword: `and:`
+<details>
+<summary>Usage examples</summary>
 
-Values:
-* one or more other conditions or operators in the next lines.
+```yaml
+- and:
+    - block: stone
+    - item: stick
+- and:
+    - block: stone
+    - or:
+        - x>: 100
+        - z>: 100
+    - not:
+        dimension: overworld
+```
+</details>
 
-Description: Confirms prevention if every of the specified conditions is met.
+### - `or`
+| Is met when                                  | Accepts as value   |
+|----------------------------------------------|--------------------|
+| At least one of the nested conditions is met | List of conditions |
 
-### Or
-Keyword: `or:`
+<details>
+<summary>Usage examples</summary>
 
-Values:
-* one or more other  conditions or operators in the next lines.
+```yaml
+- or:
+     - block: stone
+     - item: stick
+- or:
+     - block: stone
+     - and:
+          - x>: 100
+          - z>: 100
+     - not:
+          dimension: overworld
+```
+</details>
 
-Description: Confirms prevention if at least one of the specified conditions is met.
+### - `not`
+| Is met when                     | Accepts as value |
+|---------------------------------|------------------|
+| The nested condition is not met | Condition        |
 
-### Not
-Keyword: `not:`
+<details>
+<summary>Usage examples</summary>
 
-Values:
-* condition or operator in the next line.
+```yaml
+- not:
+     block: stone
+- not:
+     or:
+        - item: [stick, stone]
+        - y: 60
+- not:
+     enchant:
+        id: fortune
+        level: 3
+```
+</details>
 
-Description: Confirms prevention if the specified condition wasn't met.
-
-### NullCondition
-Keyword: -
-
-Values:
-* none
-
-Description: Doing nothing, prevents nothing. And there is no way to use it in configs.
-Just letting you know that this technical thing exists.
-
+</details>
 
 ## Blocks
+<details>
+<summary>Conditions</summary>
 
-### Block equals
-Keyword: `block:`
+### - `block`
+| Is met when                                                         | Accepts as value                                                             |
+|---------------------------------------------------------------------|------------------------------------------------------------------------------|
+| The provided block list contains the block at the action's position | - Identifier <br> - Tag <br> - Custom tag <br> - List of the above mentioned |
 
-Values:
-* block's simple name (e.g. `stone`)
-* block's full translation key (e.g. `block.minecraft.stone`)
-* mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
-* one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
+| Category                              | Block's position                                                          |
+|---------------------------------------|---------------------------------------------------------------------------|
+| `attackEntity`, `interactEntity`      | None, condition is not met                                                |
+| `attackAny`, `interactAny`, `useItem` | If a block was hit - its position. Otherwise - none, condition is not met |
+| `attackBlock`, `intractBlock`         | Hit block's position                                                      |
+| `placeBlock`                          | Expected placement position                                               |
 
-Description: Prevents if the current block or held block is equal to one of the specified ones.
+<details>
+<summary>Usage examples</summary>
 
-### Block above
-Keyword: `blockAbove:`
+```yaml
+- block: stone
+- block: minecraft:stone
+- block: examplemod:shiny_stone
+- block: "#crops" # Tag
+- block: "##favorite" # Custom tag
+- block: [stone, examplemod:shiny_stone, "#crops", "##favorite"]
+```
+</details>
 
-Values:
-* block's simple name (e.g. `stone`)
-* block's full translation key (e.g. `block.minecraft.stone`)
-* mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
-* one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
+### - `blockBelow` `blockAbove` `blockNorth` `blockSouth` `blockWest` `blockEast`
+| Is met when     | Accepts as value |
+|-----------------|------------------|
+| Same as `block` | Same as `block`  |
 
-Description: Prevents if the block above the current one or placement position is equal to one of the specified ones.
+| Direction      | Block's position                   |
+|----------------|------------------------------------|
+| `blockBelow`   | Same as `block` but +1 block down  |
+| `blockAbove`   | Same as `block` but +1 block up    |
+| `blockNorth`   | Same as `block` but +1 block north |
+| `blockSouth`   | Same as `block` but +1 block south |
+| `blockWest`    | Same as `block` but +1 block west  |
+| `blockEast`    | Same as `block` but +1 block east  |
 
-### Block below
-Keyword: `blockBelow:`
+<details>
+<summary>Usage examples</summary>
 
-Values:
-* block's simple name (e.g. `stone`)
-* block's full translation key (e.g. `block.minecraft.stone`)
-* mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
-* one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
+```yaml
+- blockBelow: stone
+- blockAbove: minecraft:stone
+- blockNorth: examplemod:shiny_stone
+- blockSouth: "#crops" # Tag
+- blockWest: "##favorite" # Custom tag
+- blockEast: [stone, examplemod:shiny_stone, "#crops", "##favorite"]
+```
+</details>
 
-Description: Prevents if the block below the current one or placement position is equal to one of the specified ones.
+### - `replaceBlock`
+| Is met when                                   | Accepts as value                                                                                                                                              |
+|-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Placing a block will replace the existing one | - `true` - condition is met if the block at the position will be replaced <br> - `false` - condition is met if the block at the position will not be replaced |
 
-### Block is adjacent to
-Keyword: `blockAdj:`
+| Category     | Block's position                                                          |
+|--------------|---------------------------------------------------------------------------|
+| `placeBlock` | Expected placement position                                               |
+| Any other    | None, condition is not met                                                |
 
-Values:
-* block's simple name (e.g. `stone`)
-* block's full translation key (e.g. `block.minecraft.stone`)
-* mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
-* one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
+<details>
+<summary>Usage examples</summary>
 
-Description: Prevents if the current block or placement position is adjacent to one of the specified ones.
+```yaml
+- replaceBlock: true
+- replaceBlock: false
+```
+</details>
 
-### Looking at
-Keyword: `lookingAt:`
+### - `blockState`
+| Is met when                                      | Accepts as value                                                |
+|--------------------------------------------------|-----------------------------------------------------------------|
+| The block has the  specified state and its value | - Key-value `state_name: state_value` <br> - Key-List of values |
 
-Values:
-* block's simple name (e.g. `stone`)
-* block's full translation key (e.g. `block.minecraft.stone`)
-* mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
-* one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
+<details>
+<summary>Usage examples</summary>
 
-Description: Prevents if the block the player is looking at is equal to one of the specified ones.
+```yaml
+- blockState:
+    age: 7
+- blockState:
+    age: [1, 2, 3]
+- blockState:
+    waterlogged: false
+- blockState:
+    type: lower
+```
+</details>
 
-### Replace block
-1. Keyword: `replaceBlock`
-
-   Values: none
-
-   Description: Prevents the replacement of any blocks other than air.
-
-2. Keyword: `replaceBlock:`
-
-   Values:
-   * block's simple name (e.g. `stone`)
-   * block's full translation key (e.g. `block.minecraft.stone`)
-   * mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
-   * one or more of the above (e.g. `stone,block.minecraft.grass_block,#test`)
-
-   Description: Prevents the replacement of any **specified** blocks other than air.
-
-### Block state
-Keyword: `state:`
-
-Values:
-* case insensitive string value of type `key=value` (e.g. `waterlogged=true`)
-
-Description: Prevents if the block has the specified state with the specified value.
-
+</details>
 
 ## Items
+<details>
+<summary>Conditions</summary>
 
-### Held item
-Keyword: `item:`
+### - `item`
+| Is met when                                   | Accepts as value                                                             |
+|-----------------------------------------------|------------------------------------------------------------------------------|
+| The provided item list contains the held item | - Identifier <br> - Tag <br> - Custom tag <br> - List of the above mentioned |
 
-Values:
-* item's simple name (e.g `diamond`)
-* item's full translation key (e.g. `item.minecraft.diamond`,`block.minecraft.stone`)
-* mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g `#test`)
-* one or more of the above (e.g. `diamond,item.minecraft.diamond,#test`)
+<details>
+<summary>Usage examples</summary>
 
-Description: Prevents if the held item is equal to one of the specified ones.
+```yaml
+- item: stick
+- item: minecraft:stone
+- item: examplemod:shiny_stick
+- item: "#hoes" # Tag
+- item: "##favorite" # Custom tag
+- item: [stick, examplemod:shiny_stick, "#hoes", "##favorite"]
+```
+</details>
 
-### Item's enchantment
-Keyword: `enchant:`
+### - `enchant`
+| Is met when                                                               | Accepts as value                                                             |
+|---------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| The held item contains the specified enchantment                          | - Identifier <br/> - Tag <br/> - Custom tag                                  |
+| The held item contains the specified enchantment with the specified level | `id`:<br/> - Identifier <br/> - Tag <br/> - Custom tag <br/>`level`: Integer |
 
-Values:
-* enchantment's simple name (e.g. `efficiency`)
-* enchantment's name with its namespace (e.g. `minecraft:efficiency`)
-* enchantment (in both variant above) with a specified level (e.g. `minecraft:efficiency^5`)
+<details>
+<summary>Usage examples</summary>
 
-Description: Prevents if the held item has the specified enchantment. If the enchantment's level isn't specified,
-then only the presence of the enchantment will be checked.
+```yaml
+- enchant: silk_touch
+- enchant:
+    id: fortune
+    level: 3
+```
+</details>
 
-### Item's custom name
-Keyword: `customName:`
+### - `customName`
+| Is met when                                                                                                                                     | Accepts as value                                                      |
+|-------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
+| The held item has the specified custom name                                                                                                     | Text                                                                  |
+| `regex: false`: The held item has the specified custom name<br/> `regex: true`: The held item's custom name matches the specified regex pattern | `regex`: `true`/`false`<br/> `name`:<br/> - Text<br/> - Regex pattern |
 
-Values:
-* String value of the item's **custom** name (e.g. `Excalibur`)
+> Note: you can use [regex101.com](https://regex101.com/) website for testing regex patterns
 
-Description: Prevents if the held item has the specified custom name. Will be skipped if the item has no custom name.
+<details>
+<summary>Usage examples</summary>
 
-### Item's remaining durability
-1. Keyword: `durability:`
+```yaml
+- customName: My sword
+- customName:
+    regex: false
+    name: My sword
+- customName:
+    regex: true
+    name: ".*\b[eE]vent\b.*"
+```
+</details>
 
-   Values:
-   * int value of the remaining durability (e.g. `0`, `100`)
-
-   Description: Prevents if the held item has a remaining durability
-   **equal to** the specified value.
-2. Keyword: `durability<:`
-
-   Values:
-   * int value of the remaining durability (e.g. `0`, `100`)
-
-   Description: Prevents if the held item has a remaining durability
-   **less than** the specified value.
-3. Keyword: `durability>:`
-
-   Values:
-   * int value of the remaining durability (e.g. `0`, `100`)
-
-   Description: Prevents if the held item has a remaining durability
-   **greater than** the specified value.
-4. Keyword: `durability<=:`
-
-   Values:
-   * int value of the remaining durability (e.g. `0`, `100`)
-
-   Description: Prevents if the held item has a remaining durability
-   **less than or equal to** the specified value.
-5. Keyword: `durability>=:`
-
-   Values:
-   * int value of the remaining durability (e.g. `0`, `100`)
-
-   Description: Prevents if the held item has a remaining durability
-   **greater than or equal to** the specified value.
-
-### Item's damage (lost durability)
-1. Keyword: `damage:`
-
-   Values:
-   * int value of the damage (e.g. `0`, `100`)
-
-   Description: Prevents if the held item has a damage (lost durability)
-   **equal to** the specified value.
-2. Keyword: `damage<:`
-
-   Values:
-   * int value of the damage (e.g. `0`, `100`)
-
-   Description: Prevents if the held item has a damage (lost durability)
-   **less than** the specified value.
-3. Keyword: `damage>:`
-
-   Values:
-   * int value of the damage (e.g. `0`, `100`)
-
-   Description: Prevents if the held item has a damage (lost durability)
-   **greater than** the specified value.
-4. Keyword: `damage<=:`
-
-   Values:
-   * int value of the damage (e.g. `0`, `100`)
-
-   Description: Prevents if the held item has a damage (lost durability)
-   **less than or equal to** the specified value.
-5. Keyword: `damage>=:`
-
-   Values:
-   * int value of the damage (e.g. `0`, `100`)
-
-   Description: Prevents if the held item has a damage (lost durability)
-   **greater than or equal to** the specified value.
-
+</details>
 
 ## Coordinates
+<details>
+<summary>Conditions</summary>
 
-### Player coordinates
-Every of the following coordinate condition can be used for player coordinates by `player_` prefix:
-* `x:` - `player_x:`
-* `y>=:` - `player_y>=:`
-* etc.
+### - `x` `y` `z`
+| Is met when                                                             | Accepts as value                               |
+|-------------------------------------------------------------------------|------------------------------------------------|
+| The provided value list contains the action position's x/y/z coordinate | - Integer<br/> - List of integers              |
+| The action position's x/y/z coordinate is within the specified range    | - `min..max`<br/> - `min:max`<br/> - `min~max` |
 
-### X coordinate
-1. Keyword: `x:`
+| Category         | Action's position                  |
+|------------------|------------------------------------|
+| `attackAny`      | Hit target's position              |
+| `attackBlock`    | Hit block's position               |
+| `attackEntity`   | Hit entity's position              |
+| `interactAny`    | Interacted block/entity's position |
+| `interactBlock`  | Interacted block's position        |
+| `interactEntity` | Interacted entity's position       |
+| `useItem`        | Player's position                  |
+| `placeBlock`     | Expected placement position        |
 
-   Values:
-   * int (e.g. `13`, `-1002`)
-   * inclusive interval (e.g. `-20~50`)
-   * one or more of the above (e.g. `14,-30~-5,72`)
+<details>
+<summary>Usage examples</summary>
 
-   Description: Prevents if the X coordinate of the action matches the specified values.
-2. Keyword: `x>:`
+```yaml
+- x: 50
+- y: -50
+- z: [-20, 30, 40]
+- x: 20..30
+- y: -10..-5
+- z: -160..160
+- x: 60~80
+- y: -100:120
+```
+</details>
 
-   Values:
-   * int (e.g. `32`)
+### - `player_x` `player_y` `player_z`
+| Is met when                                                             | Accepts as value                               |
+|-------------------------------------------------------------------------|------------------------------------------------|
+| The provided value list contains the player position's x/y/z coordinate | - Integer<br/> - List of integers              |
+| The player position's x/y/z coordinate is within the specified range    | - `min..max`<br/> - `min:max`<br/> - `min~max` |
 
-   Description: Prevents if the X coordinate of the action is **greater than** the specified value.
-3. Keyword: `x<:`
+| Action's position |
+|-------------------|
+| Player's position |
 
-   Values:
-   * int (e.g. `32`)
+<details>
+<summary>Usage examples</summary>
 
-   Description: Prevents if the X coordinate of the action is **less than** the specified value.
-4. Keyword: `x>=:`
+```yaml
+- player_x: 50
+- player_y: -50
+- player_z: [-20, 30, 40]
+- player_x: 20..30
+- player_y: -10..-5
+- player_z: -160..160
+- player_x: 60~80
+- player_y: -100:120
+```
+</details>
 
-   Values:
-   * int (e.g. `32`)
+### - `x>` `y>` `z>` `player_x>` `player_y>` `player_z>`
+| Is met when                                                                | Accepts as value |
+|----------------------------------------------------------------------------|------------------|
+| The action position's x/y/z coordinate is greater than the specified value | Integer          |
 
-   Description: Prevents if the X coordinate of the action is **greater than or equal to** the specified value.
-5. Keyword: `x<=:`
+| Variation   | Action's position                        |
+|-------------|------------------------------------------|
+| `x`/`y`/`z` | Same as `x`/`y`/`z`                      |
+| `player_*`  | Same as `player_x`/`player_y`/`player_z` |
 
-   Values:
-   * int (e.g. `32`)
+<details>
+<summary>Usage examples</summary>
 
-   Description: Prevents if the X coordinate of the action is **less than or equal to** the specified value.
+```yaml
+- x>: 500
+- y>: -50
+- z>: 500
+- player_x>: 500
+- player_y>: -50
+- player_z>: 500
+```
+</details>
 
-### Y coordinate
-1. Keyword: `y:`
+### - `x>=` `y>=` `z>=` `player_x>=` `player_y>=` `player_z>=`
+| Is met when                                                                            | Accepts as value |
+|----------------------------------------------------------------------------------------|------------------|
+| The action position's x/y/z coordinate is greater than or equal to the specified value | Integer          |
 
-   Values:
-   * int (e.g. `13`, `-1002`)
-   * inclusive interval (e.g. `-20~50`)
-   * one or more of the above (e.g. `14,-30~-5,72`)
+| Variation   | Action's position                        |
+|-------------|------------------------------------------|
+| `x`/`y`/`z` | Same as `x`/`y`/`z`                      |
+| `player_*`  | Same as `player_x`/`player_y`/`player_z` |
 
-   Description: Prevents if the Y coordinate of the action matches the specified values.
-2. Keyword: `y>:`
+<details>
+<summary>Usage examples</summary>
 
-   Values:
-   * int (e.g. `32`)
+```yaml
+- x>=: 500
+- y>=: -50
+- z>=: 500
+- player_x>=: 500
+- player_y>=: -50
+- player_z>=: 500
+```
+</details>
 
-   Description: Prevents if the Y coordinate of the action is **greater than** the specified value.
-3. Keyword: `y<:`
+### - `x<` `y<` `z<` `player_x<` `player_y<` `player_z<`
+| Is met when                                                              | Accepts as value |
+|--------------------------------------------------------------------------|------------------|
+| The action position's x/y/z coordinate is lower than the specified value | Integer          |
 
-   Values:
-   * int (e.g. `32`)
+| Variation   | Action's position                        |
+|-------------|------------------------------------------|
+| `x`/`y`/`z` | Same as `x`/`y`/`z`                      |
+| `player_*`  | Same as `player_x`/`player_y`/`player_z` |
 
-   Description: Prevents if the Y coordinate of the action is **less than** the specified value.
-4. Keyword: `y>=:`
+<details>
+<summary>Usage examples</summary>
 
-   Values:
-   * int (e.g. `32`)
+```yaml
+- x<: 500
+- y<: -50
+- z<: 500
+- player_x<: 500
+- player_y<: -50
+- player_z<: 500
+```
+</details>
 
-   Description: Prevents if the Y coordinate of the action is **greater than or equal to** the specified value.
-5. Keyword: `y<=:`
+### - `x<=` `y<=` `z<=` `player_x<=` `player_y<=` `player_z<=`
+| Is met when                                                                          | Accepts as value |
+|--------------------------------------------------------------------------------------|------------------|
+| The action position's x/y/z coordinate is lower than or equal to the specified value | Integer          |
 
-   Values:
-   * int (e.g. `32`)
+| Variation   | Action's position                        |
+|-------------|------------------------------------------|
+| `x`/`y`/`z` | Same as `x`/`y`/`z`                      |
+| `player_*`  | Same as `player_x`/`player_y`/`player_z` |
 
-   Description: Prevents if the Y coordinate of the action is **less than or equal to** the specified value.
+<details>
+<summary>Usage examples</summary>
 
-### Z coordinate
-1. Keyword: `z:`
+```yaml
+- x<=: 500
+- y<=: -50
+- z<=: 500
+- player_x<=: 500
+- player_y<=: -50
+- player_z<=: 500
+```
+</details>
 
-   Values:
-   * int (e.g. `13`, `-1002`)
-   * inclusive interval (e.g. `-20~50`)
-   * one or more of the above (e.g. `14,-30~-5,72`)
 
-   Description: Prevents if the Z coordinate of the action matches the specified values.
-2. Keyword: `z>:`
+</details>
 
-   Values:
-   * int (e.g. `32`)
+## Player
+<details>
+<summary>Conditions</summary>
 
-   Description: Prevents if the Z coordinate of the action is **greater than** the specified value.
-3. Keyword: `z<:`
+### - `gameMode`
+| Is met when                          | Accepts as value                                                     |
+|--------------------------------------|----------------------------------------------------------------------|
+| The player in the specified gamemode | - `creative`<br/> - `survival`<br/> - `adventure`<br/> - `spectator` |
 
-   Values:
-   * int (e.g. `32`)
+<details>
+<summary>Usage examples</summary>
 
-   Description: Prevents if the Z coordinate of the action is **less than** the specified value.
-4. Keyword: `z>=:`
+```yaml
+- gameMode: creative
+- gameMode: survival
+```
+</details>
 
-   Values:
-   * int (e.g. `32`)
+### - `hand`
+| Is met when                                | Accepts as value                |
+|--------------------------------------------|---------------------------------|
+| The action is done with the specified hand | - `MAIN_HAND`<br/> - `OFF_HAND` |
 
-   Description: Prevents if the Z coordinate of the action is **greater than or equal to** the specified value.
-5. Keyword: `z<=:`
+<details>
+<summary>Usage examples</summary>
 
-   Values:
-   * int (e.g. `32`)
+```yaml
+- hand: main_hand
+- hand: MAIN_HAND
+- hand: off_hand
+- hand: OFF_HAND
+```
+</details>
 
-   Description: Prevents if the Z coordinate of the action is **less than or equal to** the specified value.
+### - `isShiftKeyDown`
+| Is met when                       | Accepts as value        |
+|-----------------------------------|-------------------------|
+| The player has the shift key down | - `true`<br/> - `false` |
 
+<details>
+<summary>Usage examples</summary>
+
+```yaml
+- isShiftKeyDown: true
+- isShiftKeyDown: false
+```
+</details>
+
+### - `isCrouching`
+| Is met when             | Accepts as value        |
+|-------------------------|-------------------------|
+| The player is crouching | - `true`<br/> - `false` |
+
+<details>
+<summary>Usage examples</summary>
+
+```yaml
+- isCrouching: true
+- isCrouching: false
+```
+</details>
+
+</details>
+
+## World
+<details>
+<summary>Conditions</summary>
+
+### - `dimension`
+| Is met when                                      | Accepts as value                                                  |
+|--------------------------------------------------|-------------------------------------------------------------------|
+| The player is in one of the specified dimensions | - Identifier <br> - Custom tag <br> - List of the above mentioned |
+
+<details>
+<summary>Usage examples</summary>
+
+```yaml
+- dimension: overworld
+- dimension: the_nether
+- dimension: minecraft:the_end
+- dimension: overworld_caves
+- dimension: "##bad_dimensions" # Custom tag
+- dimension: [the_nether, the_end]
+```
+</details>
+
+### - `biome`
+| Is met when                                            | Accepts as value                                                             |
+|--------------------------------------------------------|------------------------------------------------------------------------------|
+| The action's position is in one of the specified biome | - Identifier <br> - Tag <br> - Custom tag <br> - List of the above mentioned |
+
+<details>
+<summary>Usage examples</summary>
+
+```yaml
+- biome: plains
+- biome: examplemod:black_desert
+- biome: "#forests" # Tag
+- biome: "##favorite_biomes" # Custom tag
+- biome: [plains, "#forests", "##favorite_biomes"]
+```
+</details>
+
+### - `isSingleplayer`
+| Is met when                           | Accepts as value        |
+|---------------------------------------|-------------------------|
+| The player is in a singleplayer world | - `true`<br/> - `false` |
+
+<details>
+<summary>Usage examples</summary>
+
+```yaml
+- isSingleplayer: true
+- isSingleplayer: false
+```
+</details>
+
+</details>
 
 ## Entities
+<details>
+<summary>Conditions</summary>
 
-### Entity equals
-Keyword: `entity:`
+### - `entity`
+| Is met when                                                                  | Accepts as value                                                             |
+|------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| The provided entity list contains the entity that was hit or interacted with | - Identifier <br> - Tag <br> - Custom tag <br> - List of the above mentioned |
 
-Values:
-* entities's simple name (e.g. `horse`)
-* entity's full translation key (e.g. `entity.minecraft.horse`)
-* mod's custom [ore dictionary](https://github.com/Redheris/PreventBuild/wiki/Ore-Dictionaries) (e.g. `#test`)
-* one or more of the above (e.g. `horse,entity.minecraft.item_frame,#test`)
+<details>
+<summary>Usage examples</summary>
 
-Description: Prevents if the entity is equal to one of the specified ones.
+```yaml
+- entity: villager
+- entity: minecraft:cow
+- entity: "#c:boats" # Tag
+- entity: "##animals" # Custom tag
+- entity: [villager, cow, pig, "#c:boats"]
+```
+</details>
 
-
-## Advanced
-
-### Stripping logs and wood
-
-Categories: "useItem:".
-
-1. Keyword: `stripWood`
-
-   Values:
-   * none
-
-   Description: Prevents stripping of **any** logs/wood/stems/hyphae.
-
-2. Keyword: `stripWoodExcept:`
-
-   Values:
-   * block's simple name (e.g. `oak_wood`)
-   * block's full translation key (e.g. `block.minecraft.oak_wood`)
-   * one or more of the above (e.g. `block.minecraft.oak_wood,crimson_stem`)
-
-   Description: Prevents stripping of logs/wood/stems/hyphae **except those specified**.
-
-### Dirt path creating
-Keyword: `createDirtPath`
-
-Values:
-* none
-
-Description: Prevents creating a dirt path block from any dirt block.
-
-### Carpet on carpet
-
-Categories: "place:".
-
-Keyword: `carpetOnCarpet`
-
-Values:
-* none
-
-Description: Prevents placing carpet-type blocks (dyed and moss carpets) on top of another carpet-type block.
-
-### Dimension
-
-Categories: any.
-
-Keyword: `dimension:`
-
-Values:
-* dimension's simple name:
-  * `the_nether`
-  * `the_end`
-  * `overworld`
-* dimension entry's full string id (e.g. `minecraft:the_end`)
-
-Description: Prevents if the player in the specified dimension.
-
-### Double slab
-
-Categories: "place:", "break:".
-
-Keyword: `doubleSlab`
-
-Values:
-* none
-
-Description: Prevents building a double slab blocks. Also prevents breaking such blocks
-if placed in the "break" category.
-
-### Hand type
-
-Categories: any.
-
-Keyword: `hand:`
-
-Values:
-* `main_hand`
-* `off_hand` (or any another)
-
-Description: Prevent if an action is performed with the specified hand.
-
-### Sneaking
-
-Categories: any.
-
-Keyword: `isSneaking:`
-
-Values:
-* `true`
-* `false`
-
-Description: Prevents depending on whether the player is sneaking or standing.
+</details>
